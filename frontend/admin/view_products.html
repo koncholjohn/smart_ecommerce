@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Products</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:70%;
+            margin:auto;
+            margin-top:30px;
+        }
+
+        .card{
+            background:white;
+            padding:10px;
+            margin:10px 0;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        button{
+            background:red;
+            color:white;
+            border:none;
+            padding:8px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2 style="text-align:center;">All Products (Admin)</h2>
+
+<div class="container" id="products"></div>
+
+<script>
+
+fetch("http://localhost/smart_ecommerce/backend/products/get_products.php")
+.then(res => res.json())
+.then(data => {
+
+    let output = "";
+
+    data.forEach(p => {
+
+        output += `
+        <div class="card">
+
+            <div>
+                <h3>${p.product_name}</h3>
+                <p> Ksh ${p.product_price}</p>
+            </div>
+
+            <img src="../assets/images/${p.product_image}" width="80">
+
+            <button onclick="deleteProduct(${p.id})">
+                Delete
+            </button>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("products").innerHTML = output;
+
+});
+
+function deleteProduct(id){
+
+    fetch(`http://localhost/smart_ecommerce/backend/products/delete_products.php?id=${id}`)
+    .then(res => res.text())
+    .then(msg => {
+
+        alert(msg);
+        location.reload();
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

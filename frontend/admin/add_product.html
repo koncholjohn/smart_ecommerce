@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Product</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+        }
+
+        .box{
+            width:40%;
+            margin:auto;
+            background:white;
+            padding:20px;
+            margin-top:50px;
+            border-radius:10px;
+        }
+
+        input, button{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+
+        button{
+            background:green;
+            color:white;
+            border:none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Add Product</h2>
+
+    <form action="http://localhost/smart_ecommerce/backend/products/add_products.php"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <input type="text" name="name" placeholder="Product Name" required>
+
+        <input type="number" name="price" placeholder="Price" required>
+
+        <input type="file" name="image" required>
+
+        <button type="submit">Add Product</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

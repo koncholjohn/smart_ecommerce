@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+
+    <style>
+        body { font-family:Arial; background:#f4f4f4; }
+
+        .box {
+            width:40%;
+            margin:auto;
+            background:white;
+            padding:20px;
+            margin-top:50px;
+            border-radius:10px;
+        }
+
+        input, button {
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+
+        button {
+            background:green;
+            color:white;
+            border:none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Checkout</h2>
+
+    <form action="http://localhost/smart_ecommerce/backend/orders/create_order.php" method="POST">
+
+        <input type="hidden" name="total_amount" id="total">
+
+        <button type="submit">Place Order</button>
+
+    </form>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let total = 0;
+
+cart.forEach(item => {
+    total += item.price;
+});
+
+document.getElementById("total").value = total;
+</script>
+
+</body>
+</html>
